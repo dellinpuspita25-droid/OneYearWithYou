@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Year With You</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--top:#d3ebf7;--bot:#5fa8d3;--ink:#0b2a4a;--soft:#38608a;--card:#f7fcff;--line:#b5d6ea;--deep:#14609a;--foam:#fff;--heart:#e98aa5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#08182e;--bot:#0d4668;--ink:#e8f4fb;--soft:#a9c8e0;--card:#102a45;--line:#24496b;--deep:#7cc0ea}}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:linear-gradient(var(--top),var(--bot)) fixed;color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:hidden}
+h1,h2,.hand{font-family:Caveat,"Segoe Script",cursive;font-weight:700;margin:0}
+button{font:inherit;cursor:pointer}
+/* ombak */
+.sea{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:1;overflow:hidden}
+.sea svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wv 14s linear infinite}
+.sea svg:nth-child(2){opacity:.55;height:70%;animation-duration:9s;animation-direction:reverse}
+.sea path{fill:var(--card)}
+@keyframes wv{to{transform:translateX(-50%)}}
+@keyframes rock{from{transform:rotate(-.9deg) translateY(0)}to{transform:rotate(.9deg) translateY(5px)}}
+@keyframes bob{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(3deg)}}
+/* popup awal */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:linear-gradient(var(--top),var(--bot));transition:opacity .8s,visibility .8s}
+#intro.out{opacity:0;visibility:hidden}
+.pop{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 6px;padding:30px 26px 28px;text-align:center;box-shadow:0 30px 60px -30px rgba(8,40,80,.6);animation:in .8s}
+@keyframes in{from{opacity:0}}
+.ship{width:130px;margin:-70px auto 6px;display:block;animation:bob 3.2s ease-in-out infinite alternate}
+.pop h1{font-size:clamp(3rem,13vw,4.4rem);line-height:1;color:var(--deep)}
+.pop q{display:block;quotes:none;margin:14px 0 22px;font-style:italic;color:var(--soft)}
+.pop .ask{font-family:Caveat;font-size:1.5rem;margin-bottom:12px}
+.btns{display:flex;gap:12px;justify-content:center;min-height:50px}
+.yes,.no{border:0;border-radius:26px;padding:11px 24px;font-weight:600}
+.yes{background:var(--deep);color:#fff;position:relative;z-index:3}
+.no{background:transparent;border:1.5px solid var(--soft);color:var(--soft);z-index:2;transition:left .25s,top .25s}
+/* utama */
+main{position:relative;z-index:2;padding-bottom:140px}
+section{max-width:780px;margin:0 auto;padding:56px 22px 20px}
+h2{font-size:clamp(2.2rem,7vw,3rem);color:var(--deep);line-height:1.1}
+.sub{color:var(--soft);font-style:italic;margin:4px 0 26px}
+.head{text-align:center;padding-top:70px}
+.head h2{font-size:clamp(2.6rem,10vw,4.4rem)}
+.sway{animation:rock 7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.days{font-family:Caveat;font-size:1.6rem}.days b{font-size:2.6rem;color:var(--deep)}
+/* bunga di laut */
+.sea-flowers{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 6px}
+.fl{background:none;border:0;padding:6px 0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:0}
+.fl svg{width:78px;overflow:visible;animation:bob 3.4s ease-in-out infinite alternate;animation-delay:var(--d);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.fl:hover svg{transform:scale(1.18)}
+.fl span{font:700 1.2rem Caveat;margin-top:-4px}
+.fl:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:10px}
+/* podcast */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:22px;box-shadow:0 20px 40px -28px rgba(8,40,80,.6)}
+.card h3{margin:0 0 4px;font-size:1.2rem}.card p{margin:0 0 10px;color:var(--soft)}
+audio{width:100%}
+.open-l{display:block;margin:0 auto;border:0;background:var(--deep);color:#fff;border-radius:30px 30px 30px 6px;padding:14px 30px;font-weight:600;font-size:1.05rem}
+/* modal */
+#md{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:rgba(5,25,50,.62)}
+#md.show{display:grid}
+.box{position:relative;width:min(480px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:20px;padding:26px 22px;animation:up .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+.x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:1.6rem;color:var(--soft)}
+.polar{background:#fff;padding:10px 10px 14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);transform:rotate(-1.5deg);margin-bottom:16px}
+.polar img,.polar div{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#dbeaf5;color:#38608a;font:1.3rem Caveat;display:grid;place-items:center}
+.polar img{display:block}
+.box time{font:700 1.5rem Caveat;color:var(--deep)}
+.box h3{margin:0 0 6px}.box p{margin:0;color:var(--soft)}
+.paper{font-family:Caveat;font-size:1.5rem;line-height:1.5;color:var(--ink)}
+.paper p{color:var(--ink);margin:0 0 .7em}
+footer{text-align:center;color:var(--soft);padding:40px 20px}footer .hand{font-size:2.2rem;color:var(--deep)}
+#mus{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:30;border:0;border-radius:30px;background:var(--deep);color:#fff;padding:9px 16px;font-weight:600;font-size:.92rem}
+.h{position:fixed;pointer-events:none;z-index:60;color:var(--heart);animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-170px) scale(1.4) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="pop">
+    <svg class="ship" viewBox="0 0 130 110" aria-hidden="true">
+      <path d="M64 8v70" stroke="#38608a" stroke-width="3"/>
+      <path d="M68 12c26 10 34 32 34 56H68z" fill="#fff" stroke="#14609a" stroke-width="2"/>
+      <path d="M60 22c-18 10-26 28-26 46h26z" fill="#cfe8f7" stroke="#14609a" stroke-width="2"/>
+      <path d="M12 78h106c-6 16-18 26-34 26H46C30 104 18 94 12 78z" fill="#14609a"/>
+      <path d="M64 8l16 6-16 6z" fill="#e98aa5"/>
+    </svg>
+    <h1>One Year With You</h1>
+    <q id="quote">satu tahun telah menjadi pelabuhan pertama, kini saatnya kembali berlayar menuju cerita-cerita berikutnya.</q>
+    <div class="ask">Bersediakah kamu berlayar bersamaku?</div>
+    <div class="btns"><button class="yes" id="yes">Bersedia</button><button class="no" id="no">Tidak bersedia</button></div>
+  </div>
+</div>
+
+<main>
+  <button id="mus" aria-pressed="false">♪ Musik</button>
+  <section class="head">
+    <h2 class="sway">8 Desember</h2>
+    <p class="sub">Jangkar kita naik di tanggal itu.</p>
+    <div class="days"><b id="hari">0</b> hari berlayar bersamamu</div>
+  </section>
+
+  <section>
+    <h2>Pulau-pulau kenangan</h2>
+    <p class="sub">Tiap bunga hanyut membawa satu tanggal 8. Ketuk untuk membukanya.</p>
+    <div class="sea-flowers" id="fls"></div>
+  </section>
+
+  <section>
+    <h2>Siaran dari dek kapal</h2>
+    <p class="sub">Satu episode spesial, khusus untukmu.</p>
+    <div class="card">
+      <h3 id="pt"></h3><p id="pd"></p>
+      <audio controls preload="none" id="pa"></audio>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pesan dalam botol</h2>
+    <p class="sub">Ada surat yang menunggu dibuka.</p>
+    <button class="open-l" id="ol">Buka surat</button>
+  </section>
+
+  <footer><div class="hand">Selamat satu tahun, sayang.</div><div>Dan semoga ada banyak samudra lagi.</div></footer>
+</main>
+
+<div class="sea" aria-hidden="true">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 30q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V80H0z"/></svg>
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 40q75-28 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V80H0z"/></svg>
+</div>
+
+<div id="md"><div class="box" id="bx"></div></div>
+
+<script>
+/* ====== GANTI ISI DI SINI ====== */
+var C={
+  start:"2025-12-08",
+  lagu:"", /* contoh: "lagu.mp3" (taruh di folder yang sama di GitHub). Kosong = musik bawaan */
+  podcast:{judul:"Episode Spesial: Satu Tahun Kita",desk:"Ceritaku tentang kita, yang cuma bisa kamu dengar di sini.",file:"podcast.mp3"},
+  /* [judul, deskripsi, foto] foto contoh: "foto/1.jpg". Kosong = kotak foto */
+  momen:[
+    ["Hari jadian","Hari ketika semuanya dimulai. Tulis cerita singkat tentang hari itu di sini.",""],
+    ["Bulan pertama","Tulis hal kecil yang paling kamu ingat dari bulan ini.",""],
+    ["Bulan kedua","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan ketiga","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan keempat","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan kelima","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan keenam","Setengah tahun. Tulis apa yang berubah sejak hari pertama.",""],
+    ["Bulan ketujuh","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan kedelapan","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan kesembilan","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan kesepuluh","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Bulan kesebelas","Tulis kenangan, tempat, atau momen lucu di sini.",""],
+    ["Satu tahun","Hari ini. Satu tahun, dan aku masih memilih kamu.",""]
+  ],
+  surat:[
+    "Sayangku,",
+    "Satu tahun lalu aku belum tahu, orang yang kutemui akan jadi pelabuhan paling nyaman buat pulang.",
+    "Terima kasih sudah bertahan di hari-hari tenang dan juga saat badai. Terima kasih sudah jadi kamu.",
+    "Aku nggak janji lautnya selalu teduh. Tapi aku janji tetap di kapal yang sama, bersamamu.",
+    "Selamat satu tahun. Aku sayang kamu.",
+    "— dari aku"
+  ]
+};
+/* ================================ */
+function $(i){return document.getElementById(i)}
+var bulan=["Des","Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+$("hari").textContent=Math.max(0,Math.floor((Date.now()-new Date(C.start+"T00:00:00"))/864e5));
+$("pt").textContent=C.podcast.judul;$("pd").textContent=C.podcast.desk;$("pa").src=C.podcast.file;
+
+/* tombol lari */
+var kata=["Yakin?","Coba lagi","Eh, salah tombol","Jangan dong","Bersedia aja ya","Hampir kena!","Kok keras kepala"],ki=0,no=$("no");
+function lari(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  no.style.position="fixed";
+  no.style.left=(12+Math.random()*(innerWidth-no.offsetWidth-24))+"px";
+  no.style.top=(12+Math.random()*(innerHeight-no.offsetHeight-24))+"px";
+  no.textContent=kata[ki++%kata.length];
+}
+["pointerenter","pointerdown","click","focus"].forEach(function(ev){no.addEventListener(ev,lari)});
+
+/* bunga */
+var warna=[["#fff","#8ecae6"],["#cfe8f7","#14609a"],["#fff","#e98aa5"],["#bfe0f5","#2f7fba"],["#fff","#f4c26b"]];
+$("fls").innerHTML=C.momen.map(function(m,i){
+  var w=warna[i%5],n=i%2?8:6,p="";
+  for(var k=0;k<n;k++)p+='<ellipse cy="-15" rx="7.5" ry="15" fill="'+w[k%2]+'" stroke="'+w[1]+'" stroke-width="1" transform="rotate('+(k*360/n)+')"/>';
+  var tgl="8 "+bulan[i];
+  return '<button class="fl" data-i="'+i+'" style="--d:-'+(i*.45)+'s" aria-label="'+tgl+'"><svg viewBox="-34 -34 68 68">'+p+'<circle r="6.5" fill="#f6d365"/></svg><span>'+tgl+'</span></button>';
+}).join("");
+$("fls").addEventListener("click",function(e){
+  var b=e.target.closest(".fl");if(!b)return;
+  var i=+b.dataset.i,m=C.momen[i],yr=i<1||i===12?(i<1?2025:2026):(i<=1?2025:2026);
+  yr=i===0?2025:2026;
+  modal('<div class="polar">'+(m[2]?'<img src="'+m[2]+'" alt="'+m[0]+'">':'<div>foto kita di sini</div>')+'</div><time>8 '+bulan[i]+" "+yr+'</time><h3>'+m[0]+'</h3><p>'+m[1]+'</p>');
+});
+
+/* modal */
+function modal(h){$("bx").innerHTML='<button class="x" aria-label="Tutup">×</button>'+h;$("md").classList.add("show")}
+function tutup(){$("md").classList.remove("show")}
+$("md").addEventListener("click",function(e){if(e.target===this||e.target.className==="x")tutup()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
+$("ol").addEventListener("click",function(){modal('<div class="paper">'+C.surat.map(function(t){return"<p>"+t+"</p>"}).join("")+'</div>')});
+
+/* hati */
+function heart(x,y){
+  var h=document.createElement("div");h.className="h";h.textContent="♥";
+  h.style.left=x+"px";h.style.top=y+"px";h.style.fontSize=(14+Math.random()*18)+"px";
+  h.style.setProperty("--dx",(Math.random()*80-40)+"px");h.style.setProperty("--r",(Math.random()*50-25)+"deg");
+  document.body.appendChild(h);setTimeout(function(){h.remove()},1700);
+}
+document.addEventListener("click",function(e){if(e.target.id==="no"||e.target.id==="mus")return;for(var i=0;i<3;i++)setTimeout(function(){heart(e.clientX+Math.random()*20-10,e.clientY)},i*90)});
+
+/* musik */
+var ac,tm,on=false,step=0,au;
+var sc=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+var mel=[4,2,3,1,2,0,1,3,4,5,4,2,3,1,2,0,4,3,2,4,5,6,5,4,3,2,1,2,0,-1];
+function nota(f,t,d,g){var o=ac.createOscillator(),v=ac.createGain();o.type="sine";o.frequency.value=f;
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function tik(){var t=ac.currentTime+.05,m=mel[step%mel.length];if(m>=0)nota(sc[m],t,1.6,.09);if(step%4===0)nota(sc[step/4%2?3:0]/2,t,2.4,.07);step++}
+function musik(s){
+  on=s;
+  if(C.lagu){if(!au){au=new Audio(C.lagu);au.loop=true}s?au.play():au.pause()}
+  else{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();clearInterval(tm);if(s){ac.resume();tik();tm=setInterval(tik,620)}}
+  $("mus").textContent=s?"❚❚ Musik":"♪ Musik";$("mus").setAttribute("aria-pressed",s);
+}
+$("mus").addEventListener("click",function(){musik(!on)});
+$("pa").addEventListener("play",function(){if(on)musik(false)});
+
+$("yes").addEventListener("click",function(){
+  $("intro").classList.add("out");musik(true);
+  var r=this.getBoundingClientRect();for(var i=0;i<8;i++)setTimeout(function(){heart(r.left+r.width/2+Math.random()*60-30,r.top)},i*80);
+});
+</script>
+</body>
+</html>
