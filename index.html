@@ -29,10 +29,10 @@ body.dawn .star{opacity:0!important}
 @keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
 #stage{position:fixed;inset:0;perspective:1600px;z-index:3}
 .page{position:absolute;inset:0;padding:max(20px,env(safe-area-inset-top)) 20px 190px;overflow-y:auto;display:none;transform-origin:left center;backface-visibility:hidden}
-.page.active{display:block;opacity:1;transform:none;animation:fin .9s ease both}
-.page.out{display:block;animation:fout .8s ease both;pointer-events:none}
-@keyframes fin{from{opacity:0;transform:rotateY(35deg)}to{opacity:1;transform:none}}
-@keyframes fout{to{opacity:0;transform:rotateY(-45deg)}}
+.page.active{display:block;animation:fin 1.1s ease both}
+.page.out{display:block;animation:fout .9s ease both;pointer-events:none}
+@keyframes fin{from{opacity:0;transform:rotateY(60deg)}to{opacity:1;transform:none}}
+@keyframes fout{to{opacity:0;transform:rotateY(-70deg)}}
 .wrap{max-width:680px;margin:0 auto;padding:46px 0 20px;text-align:center}
 .eyebrow{letter-spacing:.35em;font-size:.7rem;text-transform:uppercase;color:var(--glow);margin-bottom:14px}
 h1{font-size:clamp(2.4rem,9vw,4.6rem);letter-spacing:.12em;line-height:1.05}
@@ -45,8 +45,12 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 .btn{font:inherit;color:var(--pearl);background:rgba(45,106,159,.25);border:1px solid var(--silver);border-radius:40px;padding:12px 30px;cursor:pointer;letter-spacing:.1em;transition:.3s}
 .btn:hover{background:rgba(159,208,238,.3);box-shadow:0 0 24px rgba(159,208,238,.4)}
 .choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:56px}
-#no{transition:all .45s ease;position:relative}
-#no.gone{opacity:0;pointer-events:none;filter:blur(8px)}
+#no{position:relative;z-index:5;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s,scale .4s}
+#no.gone{opacity:0;pointer-events:none;scale:.2}
+#yes{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+#nomsg{min-height:1.6em;margin-top:18px;font-style:italic;font-size:.92rem;color:var(--glow)}
+.poof{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);pointer-events:none;z-index:30;animation:poof .8s ease-out forwards}
+@keyframes poof{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 .twostars{height:60px;margin:6px 0 16px}
 .twostars i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px var(--glow);animation:tw 2.5s infinite}
 /* map */
@@ -59,8 +63,8 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 .card{background:var(--pearl);color:#1b2a40;border-radius:6px;max-width:420px;width:100%;padding:24px;max-height:85vh;overflow:auto;text-align:left;line-height:1.8}
 .card h3{font-size:1.7rem;color:var(--deep)}
 .card small{letter-spacing:.2em;color:var(--sea)}
-.ph{display:block;margin:14px 0 6px;border:1.5px dashed var(--sea);border-radius:4px;min-height:180px;background:#e6e1d4 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--sea);font-size:.85rem;text-align:center}
-.cap{font-style:italic;font-size:.9rem;color:#4a5a70}
+.ph{display:block;margin:14px 0 6px;border:1.5px dashed var(--sea);border-radius:4px;min-height:130px;background:#e6e1d4 center/cover;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--sea);font-size:.85rem;text-align:center}
+.cap{font-style:italic;font-size:.9rem;color:#4a5a70;outline:none}
 .card .btn{color:var(--deep);border-color:var(--deep);margin-top:14px;padding:8px 22px}
 /* storm */
 .storm{animation:shake 7s ease-in-out infinite}
@@ -82,6 +86,7 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 .eq i{width:5px;height:8px;background:linear-gradient(var(--glow),var(--sea));border-radius:3px;transition:height .2s}
 .playing .eq i{animation:eq 1s ease-in-out infinite alternate}
 @keyframes eq{to{height:64px}}
+.link{font-size:.8rem;color:var(--silver);text-decoration:underline;cursor:pointer;display:inline-block;margin-top:14px}
 /* photo */
 .frame{max-width:440px;margin:0 auto;background:var(--pearl);padding:16px 16px 20px;box-shadow:0 0 70px rgba(159,208,238,.35),0 20px 50px rgba(0,0,0,.5);transform:rotate(-1.2deg);animation:rise 3s ease both}
 @keyframes rise{from{opacity:0;filter:blur(14px);transform:translateY(30px) rotate(-1.2deg)}}
@@ -100,6 +105,10 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 #tools{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:11;display:flex;gap:8px}
 #tools button{width:40px;height:40px;border-radius:50%;border:1px solid var(--silver);background:rgba(10,29,61,.7);color:var(--pearl);cursor:pointer;font-size:1rem}
 #tools button.off{opacity:.45;text-decoration:line-through}
+.seek{width:100%;margin-top:4px;accent-color:var(--glow);cursor:pointer}
+.time{display:flex;justify-content:space-between;font-size:.75rem;color:var(--silver);letter-spacing:.1em;margin-bottom:16px}
+.frame .ph{border:0;cursor:default}
+.mimg{display:none;width:100%;border-radius:4px;margin:14px 0 6px}
 @media(max-width:520px){.book{padding:22px 18px}.page{padding-bottom:170px}#moon{width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
@@ -113,6 +122,7 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <div id="tools">
 <button id="bMusic" title="Musik latar" class="off">♪</button>
 </div>
+<audio id="bgm" loop preload="auto"><source src="lagu.mp3"><source src="lagu.m4a"><source src="lagu.wav"><source src="lagu.ogg"><source src="lagu.mp4"><source src="lagu.aac"><source src="lagu.flac"></audio>
 
 <div id="stage">
 <!-- 1 -->
@@ -121,8 +131,8 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <h1>ONE YEAR<br>WITH YOU</h1>
 <p class="lead">maukah kau terus berlayar bersamaku, mengarungi luasnya samudra kehidupan, merangkai cerita di setiap persinggahan, hingga kelak kita tiba pada akhir yang selama ini kita semogakan?</p>
 <div class="choices"><button class="btn" id="yes">Bersedia</button><button class="btn" id="no">Tidak Bersedia</button></div>
+<p id="nomsg" aria-live="polite"></p>
 </div></section>
-
 <!-- 2 -->
 <section class="page"><div class="wrap">
 <div class="eyebrow">Chapter 01 · The First Chapter</div>
@@ -135,7 +145,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 </div>
 <div class="date" id="d1">8 DESEMBER 2025</div>
 </div></section>
-
 <!-- 3 -->
 <section class="page"><div class="wrap">
 <div class="eyebrow">Chapter 02 · Our Little Universe</div>
@@ -146,7 +155,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <p>Di antara pesan singkat dan tawa yang tertahan, kapal kecil kita perlahan meninggalkan pelabuhan. Laut tenang, angin ramah, dan kita belum tahu seberapa jauh ia akan membawa kita.</p>
 </div>
 </div></section>
-
 <!-- 4 -->
 <section class="page"><div class="wrap" style="max-width:700px">
 <div class="eyebrow">Chapter 03 · The Places We Have Been</div>
@@ -154,7 +162,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <div class="map" id="map"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><g stroke="rgba(197,208,220,.12)"><path d="M0 100H400M0 200H400M133 0V300M266 0V300"/></g><path id="route" fill="none" stroke="#c5d0dc" stroke-width="1.6" stroke-dasharray="6 6"/><text x="322" y="268" fill="#c5d0dc" font-size="13" opacity=".6">✧ N</text></svg></div>
 <p class="hint" style="margin-top:14px">Ketuk setiap titik untuk membuka cerita</p>
 </div></section>
-
 <!-- 5 -->
 <section class="page"><div class="wrap storm">
 <div class="eyebrow">Chapter 04 · Through the Storms</div>
@@ -165,7 +172,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <p>Kita belajar meminta maaf tanpa menunggu giliran, memaafkan tanpa menyimpan catatan, dan tetap memilih untuk saling menggenggam, bahkan ketika ombak terasa begitu besar. Badai itu tidak mematahkan layar kita. Ia hanya mengajari kita menjadi pelaut yang lebih baik.</p>
 </div>
 </div></section>
-
 <!-- 6 -->
 <section class="page"><div class="wrap" style="max-width:780px">
 <div class="eyebrow">Chapter 05 · Our Little Things</div>
@@ -173,7 +179,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <div class="cards" id="cards"></div>
 <p class="hint" style="margin-top:18px">Buka satu per satu, seperti surat rahasia</p>
 </div></section>
-
 <!-- 7 -->
 <section class="page"><div class="wrap">
 <div class="eyebrow">Chapter 06 · A Special Voice from the Sea</div>
@@ -183,12 +188,12 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <h3 style="font-size:1.8rem">One Year, A Thousand Stories</h3>
 <p class="lead" style="margin:10px auto">Sebuah cerita kecil tentang perjalanan yang telah kita lalui, tentang segala hal yang pernah kita rasakan, dan tentang seseorang yang masih ingin aku pilih untuk perjalanan selanjutnya.</p>
 <div class="eq" id="eq"></div>
-<audio id="podAudio" preload="auto"></audio>
-<button class="btn" id="podBtn">▶ Putar Podcast</button>
-<p id="podMsg" class="hint" style="margin-top:10px">Putar untuk mendengarkan podcast</p>
+<audio id="podAudio" preload="metadata"><source src="podcast.mp3"><source src="podcast.m4a"><source src="podcast.wav"><source src="podcast.ogg"><source src="podcast.mp4"><source src="podcast.aac"><source src="podcast.flac"></audio>
+<input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="Posisi podcast"><div class="time"><span id="tNow">0:00</span><span id="tAll">0:00</span></div>
+<button class="btn" id="podBtn">▶ Putar</button>
+<p class="hint" style="margin-top:14px">Musik latar jeda otomatis saat podcast diputar</p>
 </div>
 </div></section>
-
 <!-- 8 -->
 <section class="page"><div class="wrap">
 <div class="eyebrow">Chapter 07 · The One and Only</div>
@@ -196,7 +201,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <div class="frame"><div class="ph" id="photo"></div></div>
 <p class="cap2">Jika suatu hari nanti ingatan kita mulai memudar, semoga potret ini tetap mengingatkan bahwa pernah ada dua manusia yang begitu bahagia karena saling menemukan.</p>
 </div></section>
-
 <!-- 9 -->
 <section class="page"><div class="wrap" style="max-width:660px">
 <div class="eyebrow">Chapter 08 · The Letter I Never Finish</div>
@@ -209,7 +213,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <p class="sign">Dengan seluruh sayangku,<br>— aku, yang masih memilihmu</p>
 </div>
 </div></section>
-
 <!-- 10 -->
 <section class="page"><div class="wrap">
 <div class="eyebrow">Chapter 09 · Our Next Voyage</div>
@@ -221,52 +224,46 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 </div>
 <div class="serif big">ONE YEAR DOWN,<br>FOREVER TO GO.</div>
 <p style="font-size:.85rem;letter-spacing:.12em">Happy 1st Anniversary, my favorite person. 08.12.2026</p>
+<p style="margin-top:22px"><span class="link" id="again">↺ Baca lagi dari awal</span></p>
 </div></section>
 </div>
 
-<div class="modal" id="modal"><div class="card"><small id="mDate"></small><h3 id="mTitle"></h3><p id="mText"></p><div class="ph" id="mPh"></div><button class="btn" id="mClose">Tutup</button></div></div>
+<div class="modal" id="modal"><div class="card"><small id="mDate"></small><h3 id="mTitle"></h3><p id="mText"></p><img class="mimg" id="mImg" alt=""><button class="btn" id="mClose">Tutup</button></div></div>
 
 <div id="hud"><button class="btn" id="prev">← Previous</button><div id="chap"></div><button class="btn" id="next">Next →</button></div>
 
 <script>
-// ===== SATU MUSIK & SATU PODCAST =====
+// ===== CONFIG: ubah isi di sini =====
+// Foto per titik (opsional): tambahkan img:"namafile.png" pada titik yang diinginkan
 const CONFIG={
-  music: "lagu.mp3",
-  podcast: "podcast.mp3",
-  photoMain: "foto.png",
-  places:[
-    {x:14,y:70,title:"Pelabuhan Pertama",date:"8 Desember 2025",text:"Tempat semuanya dimulai: sapaan pertama yang mengubah arah pelayaran kita."},
-    {x:34,y:38,title:"Percakapan Tanpa Akhir",date:"Isi tanggal",text:"Malam-malam ketika kita lupa waktu dan baru sadar fajar hampir tiba."},
-    {x:56,y:62,title:"Hari yang Kita Ingat",date:"Isi tanggal",text:"Satu momen kecil yang diam-diam kita simpan di bagian paling hangat."},
-    {x:76,y:30,title:"Tempat Kita Bertumbuh",date:"Isi tanggal",text:"Persinggahan tempat kita belajar tentang sabar, maaf, dan saling percaya."},
-    {x:88,y:68,title:"Hari Ini",date:"8 Desember 2026",text:"Satu tahun. Dan layar kita masih terkembang."}
-  ],
-  little:[
-    ["✉","Percakapan yang tidak pernah terasa membosankan, bahkan ketika hanya membicarakan hal paling biasa."],
-    ["✦","Panggilan-panggilan kecil yang hanya kita berdua yang mengerti artinya."],
-    ["☺","Tawa dari hal-hal sederhana yang tidak akan lucu bagi siapa pun selain kita."],
-    ["☾","Momen ketika kita saling menemani, tanpa perlu banyak kata."],
-    ["⚓","Kebiasaan kecil yang tanpa sadar menjadi bagian dari hari-hari kita."],
-    ["✧","Cara kamu membuat hari yang berat terasa sedikit lebih ringan."]
-  ]
+ places:[
+  {x:14,y:70,title:"Pelabuhan Pertama",date:"8 Desember 2025",text:"Tempat semuanya dimulai: sapaan pertama yang mengubah arah pelayaran kita."},
+  {x:34,y:38,title:"Percakapan Tanpa Akhir",date:"",text:"Malam-malam ketika kita lupa waktu dan baru sadar fajar hampir tiba."},
+  {x:56,y:62,title:"Hari yang Kita Ingat",date:"",text:"Satu momen kecil yang diam-diam kita simpan di bagian paling hangat."},
+  {x:76,y:30,title:"Tempat Kita Bertumbuh",date:"",text:"Persinggahan tempat kita belajar tentang sabar, maaf, dan saling percaya."},
+  {x:88,y:68,title:"Hari Ini",date:"8 Desember 2026",text:"Satu tahun. Dan layar kita masih terkembang."}],
+ little:[
+  ["✉","Percakapan yang tidak pernah terasa membosankan, bahkan ketika hanya membicarakan hal paling biasa."],
+  ["✦","Panggilan-panggilan kecil yang hanya kita berdua yang mengerti artinya."],
+  ["☺","Tawa dari hal-hal sederhana yang tidak akan lucu bagi siapa pun selain kita."],
+  ["☾","Momen ketika kita saling menemani, tanpa perlu banyak kata."],
+  ["⚓","Kebiasaan kecil yang tanpa sadar menjadi bagian dari hari-hari kita."],
+  ["✧","Cara kamu membuat hari yang berat terasa sedikit lebih ringan."]]
 };
-
+// ===== core =====
 const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('.page')];
 let cur=-1,accepted=false;
-
 // stars
 for(let i=0;i<90;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7}`;$('#stars').appendChild(s)}
-
-// waves
+// waves backgrounds
 const wv=(c)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 40 Q50 10 100 40 T200 40 T300 40 T400 40 V100 H0Z' fill='${c}'/></svg>`)}")`;
 $('.w1').style.backgroundImage=wv('#2d6a9f');$('.w2').style.backgroundImage=wv('#0f3560');$('.w3').style.backgroundImage=wv('#0a1d3d');
-
 // go
-function go(n){
+function go(n,dir){
  if(n<0||n>=pages.length||n===cur)return;
  const old=pages[cur];
- if(old){old.classList.remove('active');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),800)}
- cur=n;const p=pages[n];p.classList.add('active');p.scrollTop=0;
+ if(old){old.classList.remove('active');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),900)}
+ if(cur===6)pa.pause();cur=n;const p=pages[n];p.classList.add('active');p.scrollTop=0;
  document.body.classList.toggle('dawn',n===9);
  $('#lh').style.display=n===4?'block':'none';
  const sh=$('#ship');sh.classList.remove('sail');
@@ -277,69 +274,56 @@ function go(n){
  $('#next').style.visibility=(n===0&&!accepted)||n===9?'hidden':'visible';
 }
 $('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&$('#next').style.visibility!=='hidden')go(cur+1);if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
-
-// page 1
-$('#yes').onclick=()=>{accepted=true;startMusic();$('#ship').classList.add('sail');$('#yes').textContent='Berlayar… ⛵';$('#yes').disabled=true;setTimeout(()=>go(1),1700)};
-let dodge=0;const no=$('#no');
-function flee(e){e.preventDefault();dodge++;if(dodge>6){no.classList.add('gone');return}
- const dx=(Math.random()-.5)*Math.min(300,innerWidth*.6),dy=(Math.random()-.5)*140;
- no.style.transform=`translate(${dx}px,${dy}px)`;no.style.filter=`blur(${dodge*.8}px)`;no.style.opacity=1-dodge*.1}
-no.addEventListener('mouseenter',flee);no.addEventListener('touchstart',flee,{passive:false});no.addEventListener('click',flee);
-
+addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(e.key==='ArrowRight'&&$('#next').style.visibility!=='hidden')go(cur+1);if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
+// page 1 buttons
+$('#yes').onclick=()=>{accepted=true;startAudio();$('#ship').classList.add('sail');$('#yes').textContent='Berlayar… ⛵';$('#yes').disabled=true;setTimeout(()=>go(1),1700)};
+let dodge=0,lastFlee=0,tx=0,ty=0;const no=$('#no'),yes=$('#yes'),nm=$('#nomsg');
+const lines=['Eh, kok kabur? 😳','Tombolnya malu 🙈','Coba lagi deh~','Hampir kena! 😝','Yakin nggak mau? 🥺','Tombol ini punya sayap 🕊️','Sedikit lagi... atau jangan 😌','Menyerah aja yaa 💙'];
+function poof(r){for(let i=0;i<10;i++){const s=document.createElement('i'),a=Math.random()*6.28,d=30+Math.random()*40;s.className='poof';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function flee(e){if(e&&e.cancelable)e.preventDefault();const t=Date.now();if(t-lastFlee<300||no.classList.contains('gone'))return;lastFlee=t;dodge++;
+ const r=no.getBoundingClientRect();poof(r);
+ if(dodge>8){no.classList.add('gone');nm.textContent='Ternyata pilihannya cuma satu 😌💙';return}
+ const w=r.width,h=r.height,ox=r.left-tx,oy=r.top-ty,m=14,y=yes.getBoundingClientRect();let nx,ny;
+ for(let k=0;k<12;k++){nx=m+Math.random()*(innerWidth-w-2*m);ny=70+Math.random()*Math.max(40,innerHeight-h-170);
+  if(nx>y.right+20||nx+w<y.left-20||ny>y.bottom+20||ny+h<y.top-20)break}
+ tx=nx-ox;ty=ny-oy;
+ no.style.transform=`translate(${tx}px,${ty}px) rotate(${(Math.random()-.5)*40}deg) scale(${Math.max(.55,1-dodge*.05)})`;
+ yes.style.transform=`scale(${Math.min(1.45,1+dodge*.06)})`;
+ nm.textContent=lines[Math.min(dodge-1,lines.length-1)]}
+no.addEventListener('pointerenter',flee);no.addEventListener('pointerdown',flee);no.addEventListener('click',flee);
+document.addEventListener('pointermove',e=>{if(cur!==0||no.classList.contains('gone'))return;const r=no.getBoundingClientRect();if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<Math.max(r.width,r.height)*.9+30)flee()});
 // map
 (function(){const m=$('#map'),pts=CONFIG.places;
  $('#route').setAttribute('d','M'+pts.map(p=>`${p.x*4} ${p.y*3}`).join(' Q ').replace(/ Q /g,' L '));
  pts.forEach((p,i)=>{const b=document.createElement('button');b.className='pin';b.textContent=i+1;b.style.left=p.x+'%';b.style.top=p.y+'%';b.onclick=()=>openPlace(i);m.appendChild(b)})})();
-
-function openPlace(i){const p=CONFIG.places[i];$('#mDate').textContent=p.date.toUpperCase();$('#mTitle').textContent=p.title;$('#mText').textContent=p.text;$('#modal').classList.add('on')}
+function openPlace(i){const p=CONFIG.places[i],im=$('#mImg');$('#mDate').textContent=(p.date||'').toUpperCase();$('#mTitle').textContent=p.title;$('#mText').textContent=p.text;
+ if(p.img){im.src=p.img;im.style.display='block'}else im.style.display='none';$('#modal').classList.add('on')}
 $('#mClose').onclick=()=>$('#modal').classList.remove('on');
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
-
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
 // little things
 CONFIG.little.forEach(([s,t])=>{const d=document.createElement('div');d.className='env';d.innerHTML=`<span class="seal">${s}</span><span class="hint">Buka suratnya</span><div class="txt"></div>`;d.querySelector('.txt').textContent=t;d.onclick=()=>d.classList.toggle('open');$('#cards').appendChild(d)});
-
 // eq
 for(let i=0;i<32;i++){const b=document.createElement('i');b.style.animationDelay=(Math.random()*-1)+'s';b.style.animationDuration=(.5+Math.random()*.8)+'s';$('#eq').appendChild(b)}
-
-// satu podcast
-const pa=$('#podAudio');
-pa.src=CONFIG.podcast;
-$('#podBtn').onclick=()=>{
-  if(pa.paused){
-    if(musicOn) toggleMusic();
-    pa.play();
-  } else {
-    pa.pause();
-  }
-};
-pa.onplay=()=>{$('#pod').classList.add('playing');$('#podBtn').textContent='❚❚ Jeda Podcast';$('#podMsg').textContent='Sedang memutar podcast...'};
-pa.onpause=pa.onended=()=>{$('#pod').classList.remove('playing');$('#podBtn').textContent='▶ Putar Podcast';$('#podMsg').textContent='Podcast selesai / di-jeda'};
-
-// photo main
-if(CONFIG.photoMain){
-  $('#photo').style.backgroundImage=`url('${CONFIG.photoMain}')`;
-}
-
-// satu musik latar
-let musicOn=false,fileMusic=new Audio();
-fileMusic.src=CONFIG.music;
-fileMusic.loop=true;
-
-function toggleMusic(){
-  musicOn=!musicOn;
-  $('#bMusic').classList.toggle('off',!musicOn);
-  if(musicOn){
-    if(!pa.paused) pa.pause();
-    fileMusic.play();
-  } else {
-    fileMusic.pause();
-  }
-}
-
-function startMusic(){if(!musicOn)toggleMusic()}
-$('#bMusic').onclick=toggleMusic;
-
+// podcast + musik (satu lagu latar, otomatis jeda saat podcast jalan)
+const pa=$('#podAudio'),bgm=$('#bgm'),sk=$('#seek'),fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let musicWanted=false,fadeT,seeking=false;
+function fade(to,done){clearInterval(fadeT);let n=0;const from=bgm.volume;fadeT=setInterval(()=>{n++;bgm.volume=from+(to-from)*Math.min(1,n/16);if(n>=16){clearInterval(fadeT);done&&done()}},60)}
+function syncMusic(){$('#bMusic').classList.toggle('off',!musicWanted);
+ if(musicWanted&&pa.paused){if(bgm.paused)bgm.volume=0;bgm.play().catch(()=>{});fade(.7)}else fade(0,()=>bgm.pause())}
+$('#bMusic').onclick=()=>{musicWanted=!musicWanted;syncMusic()};
+function startAudio(){musicWanted=true;syncMusic()}
+bgm.volume=0;bgm.querySelector('source:last-child').addEventListener('error',()=>{if(bgm.networkState===3)$('#bMusic').style.display='none'});
+pa.onplay=()=>{$('#pod').classList.add('playing');$('#podBtn').textContent='❚❚ Jeda';syncMusic()};
+pa.onpause=pa.onended=()=>{$('#pod').classList.remove('playing');$('#podBtn').textContent='▶ Putar';setTimeout(syncMusic,300)};
+$('#podBtn').onclick=()=>{if(pa.paused)pa.play().catch(()=>{$('#podBtn').textContent='Audio podcast tidak ditemukan'});else pa.pause()};
+pa.onloadedmetadata=()=>$('#tAll').textContent=fmt(pa.duration);
+pa.ontimeupdate=()=>{if(pa.duration&&!seeking)sk.value=pa.currentTime/pa.duration*1000;$('#tNow').textContent=fmt(pa.currentTime)};
+sk.oninput=()=>{if(pa.duration)pa.currentTime=sk.value/1000*pa.duration};
+sk.onpointerdown=()=>seeking=true;sk.onpointerup=sk.onchange=()=>seeking=false;
+$('#again').onclick=()=>go(1);
+// foto otomatis dari foto.png (cadangan: jpg, jpeg, webp)
+(function(){const ph=$('#photo'),ex=['png','jpg','jpeg','webp'];let i=0;(function t(){if(i>=ex.length)return;const u='foto.'+ex[i++],im=new Image();im.onload=()=>{ph.style.backgroundImage=`url(${u})`};im.onerror=t;im.src=u})()})();
 go(0);
 </script>
 </body>
