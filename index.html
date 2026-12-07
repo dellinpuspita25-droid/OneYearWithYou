@@ -29,10 +29,10 @@ body.dawn .star{opacity:0!important}
 @keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
 #stage{position:fixed;inset:0;perspective:1600px;z-index:3}
 .page{position:absolute;inset:0;padding:max(20px,env(safe-area-inset-top)) 20px 190px;overflow-y:auto;display:none;transform-origin:left center;backface-visibility:hidden}
-.page.active{display:block;animation:fin 1.1s ease both}
-.page.out{display:block;animation:fout .9s ease both;pointer-events:none}
-@keyframes fin{from{opacity:0;transform:rotateY(60deg)}to{opacity:1;transform:none}}
-@keyframes fout{to{opacity:0;transform:rotateY(-70deg)}}
+.page.active{display:block;opacity:1;transform:none;animation:fin .9s ease both}
+.page.out{display:block;animation:fout .8s ease both;pointer-events:none}
+@keyframes fin{from{opacity:0;transform:rotateY(35deg)}to{opacity:1;transform:none}}
+@keyframes fout{to{opacity:0;transform:rotateY(-45deg)}}
 .wrap{max-width:680px;margin:0 auto;padding:46px 0 20px;text-align:center}
 .eyebrow{letter-spacing:.35em;font-size:.7rem;text-transform:uppercase;color:var(--glow);margin-bottom:14px}
 h1{font-size:clamp(2.4rem,9vw,4.6rem);letter-spacing:.12em;line-height:1.05}
@@ -265,7 +265,7 @@ $('.w1').style.backgroundImage=wv('#2d6a9f');$('.w2').style.backgroundImage=wv('
 function go(n){
  if(n<0||n>=pages.length||n===cur)return;
  const old=pages[cur];
- if(old){old.classList.remove('active');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),900)}
+ if(old){old.classList.remove('active');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),800)}
  cur=n;const p=pages[n];p.classList.add('active');p.scrollTop=0;
  document.body.classList.toggle('dawn',n===9);
  $('#lh').style.display=n===4?'block':'none';
