@@ -112,7 +112,6 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 
 <div id="tools">
 <button id="bMusic" title="Musik latar" class="off">♪</button>
-<button id="bWave" title="Suara ombak" class="off">🌊</button>
 </div>
 
 <div id="stage">
@@ -230,7 +229,7 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 <div id="hud"><button class="btn" id="prev">← Previous</button><div id="chap"></div><button class="btn" id="next">Next →</button></div>
 
 <script>
-// ===== CONFIG FILE =====
+// ===== SATU MUSIK & SATU PODCAST =====
 const CONFIG={
   music: "lagu.mp3",
   podcast: "podcast.mp3",
@@ -248,4 +247,100 @@ const CONFIG={
     ["☺","Tawa dari hal-hal sederhana yang tidak akan lucu bagi siapa pun selain kita."],
     ["☾","Momen ketika kita saling menemani, tanpa perlu banyak kata."],
     ["⚓","Kebiasaan kecil yang tanpa sadar menjadi bagian dari hari-hari kita."],
-    ["✧","Cara kamu membuat hari yang berat terasa sedikit lebih ringan
+    ["✧","Cara kamu membuat hari yang berat terasa sedikit lebih ringan."]
+  ]
+};
+
+const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('.page')];
+let cur=-1,accepted=false;
+
+// stars
+for(let i=0;i<90;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7}`;$('#stars').appendChild(s)}
+
+// waves
+const wv=(c)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 40 Q50 10 100 40 T200 40 T300 40 T400 40 V100 H0Z' fill='${c}'/></svg>`)}")`;
+$('.w1').style.backgroundImage=wv('#2d6a9f');$('.w2').style.backgroundImage=wv('#0f3560');$('.w3').style.backgroundImage=wv('#0a1d3d');
+
+// go
+function go(n){
+ if(n<0||n>=pages.length||n===cur)return;
+ const old=pages[cur];
+ if(old){old.classList.remove('active');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),900)}
+ cur=n;const p=pages[n];p.classList.add('active');p.scrollTop=0;
+ document.body.classList.toggle('dawn',n===9);
+ $('#lh').style.display=n===4?'block':'none';
+ const sh=$('#ship');sh.classList.remove('sail');
+ sh.style.left=n===0?'50%':n===9?'50%':(8+(n-1)*9)+'%';
+ sh.style.marginLeft=n===0||n===9?'-55px':'0';
+ $('#chap').textContent=n===0?'The Beginning':`Chapter ${String(n).padStart(2,'0')} of 09`;
+ $('#prev').style.visibility=n<=1?'hidden':'visible';
+ $('#next').style.visibility=(n===0&&!accepted)||n===9?'hidden':'visible';
+}
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&$('#next').style.visibility!=='hidden')go(cur+1);if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
+
+// page 1
+$('#yes').onclick=()=>{accepted=true;startMusic();$('#ship').classList.add('sail');$('#yes').textContent='Berlayar… ⛵';$('#yes').disabled=true;setTimeout(()=>go(1),1700)};
+let dodge=0;const no=$('#no');
+function flee(e){e.preventDefault();dodge++;if(dodge>6){no.classList.add('gone');return}
+ const dx=(Math.random()-.5)*Math.min(300,innerWidth*.6),dy=(Math.random()-.5)*140;
+ no.style.transform=`translate(${dx}px,${dy}px)`;no.style.filter=`blur(${dodge*.8}px)`;no.style.opacity=1-dodge*.1}
+no.addEventListener('mouseenter',flee);no.addEventListener('touchstart',flee,{passive:false});no.addEventListener('click',flee);
+
+// map
+(function(){const m=$('#map'),pts=CONFIG.places;
+ $('#route').setAttribute('d','M'+pts.map(p=>`${p.x*4} ${p.y*3}`).join(' Q ').replace(/ Q /g,' L '));
+ pts.forEach((p,i)=>{const b=document.createElement('button');b.className='pin';b.textContent=i+1;b.style.left=p.x+'%';b.style.top=p.y+'%';b.onclick=()=>openPlace(i);m.appendChild(b)})})();
+
+function openPlace(i){const p=CONFIG.places[i];$('#mDate').textContent=p.date.toUpperCase();$('#mTitle').textContent=p.title;$('#mText').textContent=p.text;$('#modal').classList.add('on')}
+$('#mClose').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+
+// little things
+CONFIG.little.forEach(([s,t])=>{const d=document.createElement('div');d.className='env';d.innerHTML=`<span class="seal">${s}</span><span class="hint">Buka suratnya</span><div class="txt"></div>`;d.querySelector('.txt').textContent=t;d.onclick=()=>d.classList.toggle('open');$('#cards').appendChild(d)});
+
+// eq
+for(let i=0;i<32;i++){const b=document.createElement('i');b.style.animationDelay=(Math.random()*-1)+'s';b.style.animationDuration=(.5+Math.random()*.8)+'s';$('#eq').appendChild(b)}
+
+// satu podcast
+const pa=$('#podAudio');
+pa.src=CONFIG.podcast;
+$('#podBtn').onclick=()=>{
+  if(pa.paused){
+    if(musicOn) toggleMusic();
+    pa.play();
+  } else {
+    pa.pause();
+  }
+};
+pa.onplay=()=>{$('#pod').classList.add('playing');$('#podBtn').textContent='❚❚ Jeda Podcast';$('#podMsg').textContent='Sedang memutar podcast...'};
+pa.onpause=pa.onended=()=>{$('#pod').classList.remove('playing');$('#podBtn').textContent='▶ Putar Podcast';$('#podMsg').textContent='Podcast selesai / di-jeda'};
+
+// photo main
+if(CONFIG.photoMain){
+  $('#photo').style.backgroundImage=`url('${CONFIG.photoMain}')`;
+}
+
+// satu musik latar
+let musicOn=false,fileMusic=new Audio();
+fileMusic.src=CONFIG.music;
+fileMusic.loop=true;
+
+function toggleMusic(){
+  musicOn=!musicOn;
+  $('#bMusic').classList.toggle('off',!musicOn);
+  if(musicOn){
+    if(!pa.paused) pa.pause();
+    fileMusic.play();
+  } else {
+    fileMusic.pause();
+  }
+}
+
+function startMusic(){if(!musicOn)toggleMusic()}
+$('#bMusic').onclick=toggleMusic;
+
+go(0);
+</script>
+</body>
+</html>
