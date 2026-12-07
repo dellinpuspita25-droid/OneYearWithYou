@@ -106,4 +106,146 @@ h2{font-size:clamp(1.8rem,6vw,2.9rem);margin-bottom:22px;font-style:italic}
 </head>
 <body>
 <div id="sky"></div><div id="moon"></div><div id="stars"></div>
-<div class="lh" id="lh"><svg viewBox="0 0 26 80"><path d="M6 80 L9 20 H17 L20 80Z" fill="#e9e4d6"/><rect x="8" y="10" width="10" height="10" fill="#ffe9a8"/><path d="M5 10 L13 2 L21 10Z" fill="#7a8ba3"/></
+<div class="lh" id="lh"><svg viewBox="0 0 26 80"><path d="M6 80 L9 20 H17 L20 80Z" fill="#e9e4d6"/><rect x="8" y="10" width="10" height="10" fill="#ffe9a8"/><path d="M5 10 L13 2 L21 10Z" fill="#7a8ba3"/></svg></div>
+<div id="waves"><div class="w1"></div><div class="w2"></div><div class="w3"></div></div>
+<svg id="ship" viewBox="0 0 120 110"><path d="M58 8 V76 M58 12 Q100 40 94 70 H58Z" fill="#f3eee2" stroke="#c5d0dc"/><path d="M54 20 Q22 44 24 70 H54Z" fill="#dfe6ee" stroke="#c5d0dc"/><path d="M8 78 H112 Q100 100 78 102 H42 Q18 100 8 78Z" fill="#0f3560" stroke="#c5d0dc"/><path d="M58 8 L74 13 L58 18Z" fill="#9fd0ee"/></svg>
+
+<div id="tools">
+<button id="bMusic" title="Musik latar" class="off">♪</button>
+<button id="bWave" title="Suara ombak" class="off">🌊</button>
+</div>
+
+<div id="stage">
+<!-- 1 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter One · The Beginning</div>
+<h1>ONE YEAR<br>WITH YOU</h1>
+<p class="lead">maukah kau terus berlayar bersamaku, mengarungi luasnya samudra kehidupan, merangkai cerita di setiap persinggahan, hingga kelak kita tiba pada akhir yang selama ini kita semogakan?</p>
+<div class="choices"><button class="btn" id="yes">Bersedia</button><button class="btn" id="no">Tidak Bersedia</button></div>
+</div></section>
+
+<!-- 2 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter 01 · The First Chapter</div>
+<div class="twostars" style="position:relative"><i style="left:42%;top:14px"></i><i style="left:56%;top:30px;animation-delay:1s"></i></div>
+<h2>Segala Sesuatu Memiliki Awal</h2>
+<div class="book">
+<p>Sebelum ada kita, ada dua dunia yang berputar di orbitnya masing-masing. Dua langit yang sama luasnya, dua pelabuhan yang belum pernah saling menyapa. Masing-masing sibuk dengan ombaknya sendiri, tanpa tahu bahwa di seberang cakrawala ada seseorang yang kelak akan menjadi rumah.</p>
+<p>Lalu semesta, dengan caranya yang diam-diam, mempertemukan kita. Tidak dengan gemuruh, tidak dengan tanda besar. Hanya sebuah sapaan kecil yang ternyata menjadi halaman pertama dari buku yang sedang kita tulis hari ini.</p>
+<p>Dan sejak malam itu, dua bintang mulai bersinar berdampingan.</p>
+</div>
+<div class="date" id="d1">8 DESEMBER 2025</div>
+</div></section>
+
+<!-- 3 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter 02 · Our Little Universe</div>
+<h2>Dua Dunia, Satu Cerita</h2>
+<div class="book">
+<p>Kita mulai saling mengenal dari hal-hal yang paling sederhana: tentang apa yang disuka, apa yang ditakuti, dan bagaimana secangkir hari bisa terasa berbeda ketika ada yang menanyakan kabarnya.</p>
+<p>Percakapan pelan-pelan menjadi kebiasaan. Kebiasaan menjadi ritme. Lalu muncullah nama-nama kecil yang hanya kita berdua yang paham, sandi manis yang tak perlu diterjemahkan kepada siapa pun.</p>
+<p>Di antara pesan singkat dan tawa yang tertahan, kapal kecil kita perlahan meninggalkan pelabuhan. Laut tenang, angin ramah, dan kita belum tahu seberapa jauh ia akan membawa kita.</p>
+</div>
+</div></section>
+
+<!-- 4 -->
+<section class="page"><div class="wrap" style="max-width:700px">
+<div class="eyebrow">Chapter 03 · The Places We Have Been</div>
+<h2>Di Setiap Persinggahan</h2>
+<div class="map" id="map"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><g stroke="rgba(197,208,220,.12)"><path d="M0 100H400M0 200H400M133 0V300M266 0V300"/></g><path id="route" fill="none" stroke="#c5d0dc" stroke-width="1.6" stroke-dasharray="6 6"/><text x="322" y="268" fill="#c5d0dc" font-size="13" opacity=".6">✧ N</text></svg></div>
+<p class="hint" style="margin-top:14px">Ketuk setiap titik untuk membuka cerita</p>
+</div></section>
+
+<!-- 5 -->
+<section class="page"><div class="wrap storm">
+<div class="eyebrow">Chapter 04 · Through the Storms</div>
+<h2>Bahkan Laut Tidak Selalu Tenang</h2>
+<div class="book">
+<p>Tidak semua hari berlayar dengan langit cerah. Ada malam ketika kita berbeda arah, ada kata yang terucap lebih tajam dari yang dimaksud, ada ego yang menolak mengalah, dan ada tangis yang jatuh diam-diam.</p>
+<p>Namun di tengah gelap itu, selalu ada cahaya mercusuar di kejauhan: pengingat bahwa kita tidak sedang saling melawan, melainkan sedang belajar saling memahami.</p>
+<p>Kita belajar meminta maaf tanpa menunggu giliran, memaafkan tanpa menyimpan catatan, dan tetap memilih untuk saling menggenggam, bahkan ketika ombak terasa begitu besar. Badai itu tidak mematahkan layar kita. Ia hanya mengajari kita menjadi pelaut yang lebih baik.</p>
+</div>
+</div></section>
+
+<!-- 6 -->
+<section class="page"><div class="wrap" style="max-width:780px">
+<div class="eyebrow">Chapter 05 · Our Little Things</div>
+<h2>Hal-Hal Kecil yang Menjadi Berarti</h2>
+<div class="cards" id="cards"></div>
+<p class="hint" style="margin-top:18px">Buka satu per satu, seperti surat rahasia</p>
+</div></section>
+
+<!-- 7 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter 06 · A Special Voice from the Sea</div>
+<h2>Dengarkan Sesuatu Dariku</h2>
+<div class="pod" id="pod">
+<div style="font-size:2.2rem">🎧</div>
+<h3 style="font-size:1.8rem">One Year, A Thousand Stories</h3>
+<p class="lead" style="margin:10px auto">Sebuah cerita kecil tentang perjalanan yang telah kita lalui, tentang segala hal yang pernah kita rasakan, dan tentang seseorang yang masih ingin aku pilih untuk perjalanan selanjutnya.</p>
+<div class="eq" id="eq"></div>
+<audio id="podAudio" preload="auto"></audio>
+<button class="btn" id="podBtn">▶ Putar Podcast</button>
+<p id="podMsg" class="hint" style="margin-top:10px">Putar untuk mendengarkan podcast</p>
+</div>
+</div></section>
+
+<!-- 8 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter 07 · The One and Only</div>
+<h2>Satu Potret, Seribu Cerita</h2>
+<div class="frame"><div class="ph" id="photo"></div></div>
+<p class="cap2">Jika suatu hari nanti ingatan kita mulai memudar, semoga potret ini tetap mengingatkan bahwa pernah ada dua manusia yang begitu bahagia karena saling menemukan.</p>
+</div></section>
+
+<!-- 9 -->
+<section class="page"><div class="wrap" style="max-width:660px">
+<div class="eyebrow">Chapter 08 · The Letter I Never Finish</div>
+<h2>Surat yang Selalu Ingin Kutuliskan</h2>
+<div class="paper">
+<p>Untuk kamu, yang namanya selalu ingin kutulis di halaman paling awal,</p>
+<p>Terima kasih telah menemaniku setahun ini. Terima kasih karena sabar pada hari-hariku yang kusut, karena tetap tinggal ketika aku sulit dimengerti, dan karena membuat hal-hal biasa terasa seperti hadiah.</p>
+<p>Maaf untuk semua kekuranganku: untuk kata yang terlambat kuucapkan, untuk diam yang terlalu panjang, untuk hari-hari ketika aku belum menjadi pelaut yang kamu butuhkan. Aku sedang belajar, dan kamu adalah alasan terbaik untuk terus belajar.</p>
+<p>Aku berharap kita terus bertumbuh, bukan hanya bersama, tetapi juga menjadi versi yang lebih lembut dari diri kita masing-masing. Semoga kita selalu pulang satu sama lain, apa pun cuacanya.</p>
+<p class="sign">Dengan seluruh sayangku,<br>— aku, yang masih memilihmu</p>
+</div>
+</div></section>
+
+<!-- 10 -->
+<section class="page"><div class="wrap">
+<div class="eyebrow">Chapter 09 · Our Next Voyage</div>
+<h2>To Be Continued...</h2>
+<div class="book" style="text-align:center">
+<p style="text-align:left">Satu tahun telah menjadi bagian dari cerita kita. Namun, aku tidak ingin kisah ini berhenti sampai di sini.</p>
+<p style="text-align:left">Masih banyak lautan yang ingin kita arungi, banyak tempat yang ingin kita singgahi, dan banyak cerita yang ingin kita tuliskan bersama.</p>
+<p style="text-align:left">Terima kasih sudah menjadi bagian dari perjalanan ini, Arya. Jika boleh memilih sekali lagi, aku tetap ingin berlayar bersamamu.</p>
+</div>
+<div class="serif big">ONE YEAR DOWN,<br>FOREVER TO GO.</div>
+<p style="font-size:.85rem;letter-spacing:.12em">Happy 1st Anniversary, my favorite person. 08.12.2026</p>
+</div></section>
+</div>
+
+<div class="modal" id="modal"><div class="card"><small id="mDate"></small><h3 id="mTitle"></h3><p id="mText"></p><div class="ph" id="mPh"></div><button class="btn" id="mClose">Tutup</button></div></div>
+
+<div id="hud"><button class="btn" id="prev">← Previous</button><div id="chap"></div><button class="btn" id="next">Next →</button></div>
+
+<script>
+// ===== CONFIG FILE =====
+const CONFIG={
+  music: "lagu.mp3",
+  podcast: "podcast.mp3",
+  photoMain: "foto.png",
+  places:[
+    {x:14,y:70,title:"Pelabuhan Pertama",date:"8 Desember 2025",text:"Tempat semuanya dimulai: sapaan pertama yang mengubah arah pelayaran kita."},
+    {x:34,y:38,title:"Percakapan Tanpa Akhir",date:"Isi tanggal",text:"Malam-malam ketika kita lupa waktu dan baru sadar fajar hampir tiba."},
+    {x:56,y:62,title:"Hari yang Kita Ingat",date:"Isi tanggal",text:"Satu momen kecil yang diam-diam kita simpan di bagian paling hangat."},
+    {x:76,y:30,title:"Tempat Kita Bertumbuh",date:"Isi tanggal",text:"Persinggahan tempat kita belajar tentang sabar, maaf, dan saling percaya."},
+    {x:88,y:68,title:"Hari Ini",date:"8 Desember 2026",text:"Satu tahun. Dan layar kita masih terkembang."}
+  ],
+  little:[
+    ["✉","Percakapan yang tidak pernah terasa membosankan, bahkan ketika hanya membicarakan hal paling biasa."],
+    ["✦","Panggilan-panggilan kecil yang hanya kita berdua yang mengerti artinya."],
+    ["☺","Tawa dari hal-hal sederhana yang tidak akan lucu bagi siapa pun selain kita."],
+    ["☾","Momen ketika kita saling menemani, tanpa perlu banyak kata."],
+    ["⚓","Kebiasaan kecil yang tanpa sadar menjadi bagian dari hari-hari kita."],
+    ["✧","Cara kamu membuat hari yang berat terasa sedikit lebih ringan
